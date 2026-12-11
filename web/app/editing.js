@@ -33,7 +33,7 @@ export class EditingFlow {
         redo: (...args) => this.#read().history.redo(...args)
       }, {
         commit: (value, origin, range) => this.commit(value, origin, range),
-        candidate: (candidate, sample) => this.candidate(candidate, sample),
+        candidate: (candidate, sample, meta) => this.candidate(candidate, sample, meta),
         selection: (range) => this.selection(range),
         event: (entry) => this.#event(entry)
       });
@@ -111,11 +111,11 @@ export class EditingFlow {
     this.syncControls();
   }
 
-  candidate(candidate, sample) {
+  candidate(candidate, sample, meta) {
     const section = this.#read().manuscript.active;
     this.#floating.render(candidate, section.title);
     this.#announcer.publish(candidate);
-    this.#changed.candidate(candidate, sample);
+    this.#changed.candidate(candidate, sample, meta);
   }
 
   moveHistory(direction) {

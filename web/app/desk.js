@@ -10,6 +10,7 @@ import { ChromiumClock } from '../diagnostics/clock.js';
 import { InputJournal } from '../diagnostics/journal.js';
 import { FrameConductor } from '../diagnostics/conductor.js';
 import { RecordingPanel } from '../diagnostics/recording-panel.js';
+import { RoundLedgerPanel } from '../diagnostics/round-panel.js';
 import { FramePanel } from '../diagnostics/frame-panel.js';
 import { RecordingReview } from '../diagnostics/recording-review.js';
 import { ComparisonPanel } from '../diagnostics/comparison-panel.js';
@@ -24,6 +25,7 @@ const review = new ReviewPanel(ui.review.controls, read, jump);
 const search = new SearchPanel(ui.search.controls, ui.editor.controls.text, () => workspace.manuscript, jump);
 const conductor = new FrameConductor(clock, journal, renderCandidate);
 new RecordingPanel(journal, ui.recording.controls);
+new RoundLedgerPanel(journal, ui.recording.controls);
 new FramePanel(ui.recording.controls.metrics, journal);
 new RecordingReview(journal, ui.recording.controls, jump);
 new ComparisonPanel(journal, ui.comparison.controls);
@@ -83,8 +85,19 @@ function requestPreview() {
   conductor.request(() => editing.pending, null);
 }
 
-function candidateChanged(candidate, sample) {
-  conductor.request(() => candidate, sample);
+function candidateChanged(candidate, sample, meta = {}) {
+  if (candidate?.text) {
+    // 非空候选仍按帧合并：同一帧内连续换候选时，只有最新一轮真正写入，
+    // 其余轮次由台账按身份记为“呈现前被替换”。
+    conductor.request(() => candidate, sample, { reason: meta.reason || 'update' });
+    return;
+  }
+  // 候选被收掉（取消、空更新、确认收尾）：候选区只做定点移除。
+  const reason = meta.reason || (sample?.value === '' ? 'empty-update' : 'clear');
+  conductor.request(() => null, sample ?? null, { reason });
+  // 取消与空候选必须当刻收掉待确认文字，不等下一个 rAF；
+  // 确认收尾随帧刷新即可，避免打断提交流程。
+  if (reason === 'cancel' || reason === 'empty-update') conductor.flushNow();
 }
 
 function sectionChanged(section) {

@@ -41,13 +41,19 @@ export function revisionSheet(manuscript, journal) {
     event.type === 'compositionupdate' || event.type === 'compositionend');
   return {
     manuscript: manuscript.id,
-    entries: rows.map((entry) => ({
-      section: entry.section,
-      revision: entry.revision,
-      text: entry.value,
-      stage: entry.type === 'compositionend' ? '已结束' : '候选',
-      sequence: entry.serial
-    }))
+    entries: rows.map((entry) => {
+      const round = entry.roundId ? journal.roundForSerial(entry.serial) : null;
+      return {
+        section: entry.section,
+        revision: entry.revision,
+        text: entry.value,
+        stage: entry.type === 'compositionend' ? '已结束' : '候选',
+        sequence: entry.serial,
+        roundId: entry.roundId || round?.id || null,
+        roundState: round?.state || null,
+        roundStatus: round?.statusLabel || null
+      };
+    })
   };
 }
 

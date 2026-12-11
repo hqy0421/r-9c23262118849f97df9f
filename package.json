@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node tools/serve.mjs",
     "build": "node tools/build.mjs",
-    "test": "node --test tests/unit.test.mjs",
+    "test": "node --test tests/unit.test.mjs tests/round-ledger.test.mjs",
     "test:browser": "node --test --test-concurrency=1 tests/browser.test.mjs"
   }
 }

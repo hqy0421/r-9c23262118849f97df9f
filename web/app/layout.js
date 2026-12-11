@@ -192,6 +192,13 @@ function createRecording() {
       node('div', {}, [node('h3', { text: '标记位置' }), controls.markerRows])
     ])
   ]);
+  controls.roundSummary = note('round-summary', '候选轮次台账尚未开始。');
+  controls.rounds = list('round-rows', 'round-rows');
+  controls.roundInspector = node('details', { className: 'measure-details round-inspector' }, [
+    node('summary', { text: '候选轮次呈现台账（逐轮区分呈现 / 替换 / 取消）' }),
+    controls.roundSummary,
+    controls.rounds
+  ]);
   const wrapper = region('recording', '事件与帧记录', [
     toolbar(controls.pause, controls.clear, controls.returnTo, controls.export, controls.exportGroup),
     toolbar(labeled('复盘标记', controls.marker), controls.addMarker),
@@ -201,7 +208,8 @@ function createRecording() {
       node('div', {}, [node('h3', { text: '输入事件' }), controls.events]),
       node('div', {}, [node('h3', { text: '最近帧关联' }), controls.metrics])
     ]),
-    controls.inspector
+    controls.inspector,
+    controls.roundInspector
   ]);
   return { wrapper, controls };
 }

@@ -521,6 +521,73 @@ mark {
 .resource-rows small {
   color: var(--muted);
 }
+.round-inspector #round-summary {
+  margin: .35rem 0 .1rem;
+}
+#round-rows.round-rows {
+  max-height: 20rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  padding: 0;
+  margin: .5rem 0 0;
+}
+.round-row {
+  display: grid;
+  gap: .12rem;
+  padding: .42rem .1rem;
+  border-bottom: 1px solid #e8eade;
+  overflow-wrap: anywhere;
+}
+.round-row:last-child {
+  border-bottom-color: transparent;
+}
+.round-row-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem .6rem;
+}
+.round-text {
+  font-size: 1.02rem;
+}
+.round-state {
+  font-size: .76rem;
+  line-height: 1.5;
+  padding: .02rem .55rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+.round-state-presented {
+  color: #2f6b3f;
+  background: #eef7ec;
+}
+.round-state-superseded {
+  color: #8a5a12;
+  background: #fdf3e0;
+}
+.round-state-canceled {
+  color: #8a3b3b;
+  background: #fbeeee;
+}
+.round-state-committed {
+  color: #274b7a;
+  background: #edf3fb;
+}
+.round-state-pending {
+  color: var(--muted);
+  background: #f1f2ec;
+}
+.round-meta,
+.round-outcome {
+  color: var(--muted);
+  font-size: .82rem;
+}
+.proof-candidate[data-round-id]:not([data-round-id=""]) {
+  outline: 1px solid #c9a84c;
+  outline-offset: 1px;
+}
 .sr-only {
   position: absolute;
   width: 1px;

@@ -59,7 +59,9 @@ export class CompositionSurface {
       section: section.id,
       revision: section.revision,
       base: section.text,
-      range
+      range,
+      roundId: null,
+      roundSerial: null
     };
     this.emit(event);
     this.#events.candidate(this.candidate, null);
@@ -69,6 +71,8 @@ export class CompositionSurface {
     if (!this.#session) return;
     this.#session.text = event.data || '';
     const sample = this.emit(event);
+    this.#session.roundId = sample?.roundId ?? null;
+    this.#session.roundSerial = sample?.serial ?? null;
     this.#events.candidate(this.candidate, sample);
   }
 
@@ -86,7 +90,7 @@ export class CompositionSurface {
     }
     this.#session = null;
     this.#before = null;
-    this.#events.candidate(null, null);
+    this.#events.candidate(null, null, { reason: event.data ? 'commit' : 'cancel' });
     this.reportSelection();
   }
 
